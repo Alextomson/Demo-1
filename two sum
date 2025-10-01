@@ -1,0 +1,51 @@
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Arrays;
+
+public class TwoSum {
+    
+    // Оптимальное решение с HashMap
+    public static int[] twoSum(int[] nums, int target) {
+        Map<Integer, Integer> numToIndex = new HashMap<>();
+        
+        for (int i = 0; i < nums.length; i++) {
+            int complement = target - nums[i];
+            
+            // Проверяем, есть ли нужное число в мапе
+            if (numToIndex.containsKey(complement)) {
+                return new int[]{numToIndex.get(complement), i};
+            }
+            
+            // Сохраняем текущее число и его индекс
+            numToIndex.put(nums[i], i);
+        }
+        
+        return new int[0]; // по условию сюда никогда не попадем
+    }
+    
+    public static void main(String[] args) {
+        // Тест кейсы из условия
+        int[][] testNums = {
+            {2, 7, 11, 15},
+            {3, 2, 4},
+            {3, 3}
+        };
+        int[] testTargets = {9, 6, 6};
+        int[][] expected = {
+            {0, 1},
+            {1, 2},
+            {0, 1}
+        };
+        
+        // Запускаем тесты
+        for (int i = 0; i < testNums.length; i++) {
+            int[] result = twoSum(testNums[i], testTargets[i]);
+            System.out.println("Тест " + (i + 1) + ":");
+            System.out.println("  nums = " + Arrays.toString(testNums[i]) + ", target = " + testTargets[i]);
+            System.out.println("  Ожидаем: " + Arrays.toString(expected[i]));
+            System.out.println("  Получили: " + Arrays.toString(result));
+            System.out.println("  ✓ Результат: " + (Arrays.equals(result, expected[i]) ? "ПРАВИЛЬНО" : "НЕПРАВИЛЬНО"));
+            System.out.println();
+        }
+    }
+}
